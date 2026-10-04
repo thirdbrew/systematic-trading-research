@@ -1,0 +1,26 @@
+{
+  "name": "swing_blend_2026_08",
+  "hypothesis": "At least one of the 16 swing cells is a useful LOW-BETA DIVERSIFIER of the equal-weight point-in-time S&P 500 benchmark, even though every one of them lost to it standalone. Tested as a 50/50 BLEND of the cell with the benchmark, holding constant shares between rebalances and returning to 50/50 on the last trading day of each calendar year, charged the same 10bp round-trip the slate was registered at, over the FIXED window 2011-08-25 to 2026-08-24 that the saved returns matrix covers. All Sharpes are excess of the contemporaneous ^IRX cash series via swing_lib.daily_cash_rate. Usefulness means all three: the best blend beats the benchmark by at least 0.05 Sharpe; the residual information ratio of the cell inside that blend clears a conventional t of 2.0; and Hansen SPA with the BENCHMARK as the benchmark series returns p < 0.05 over all 16 blends.",
+  "criteria": [
+    [
+      "best_blend_sharpe_edge",
+      ">=",
+      0.05
+    ],
+    [
+      "best_ir_t_stat",
+      ">=",
+      2.0
+    ],
+    [
+      "spa_p_blend_vs_benchmark",
+      "<",
+      0.05
+    ]
+  ],
+  "n_trials": 16,
+  "notes": "WHAT THIS FIXES, AND IT IS ONLY THE CRITERION. swing_slate_2026_08 graded on sharpe_edge, a STANDALONE Sharpe comparison, which is structurally blind to a low-beta diversifier: a sleeve can lose on its own and still improve a portfolio it is blended into. DC_n100 ran beta 0.324 with residual +5.07%/yr. That blindness was recorded in the slate's own write-up as the thing a retry should fix, and this is that retry.\n\nIT BUYS NO POWER, AND PRETENDING OTHERWISE WOULD BE THE WHOLE GAME. The search is already spent on this data: DC_n100 was selected from 16 cells. Testing it alone now and declaring n_trials=1 would be a fiction -- the selection was made from 16, so deflation still has to price 16. n_trials stays 16 and ALL SIXTEEN CELLS are graded under the new criterion, so no fresh post-hoc pick is made. Per power_budget.py the detectable floor at N=16 on 15.0y is 0.61 Sharpe, so a null below true Sharpe ~0.6 remains UNINFORMATIVE. This test cannot resolve that and does not claim to. Only survivorship-free data (CRSP) or forward paper evidence can.\n\nCONFIRMATORY, ON DATA ALREADY SEEN. The saved matrix reports/swing_slate_2026_08_returns.csv is reused unchanged; nothing re-runs and nothing re-downloads. This is not out-of-sample evidence and must never be quoted as such.\n\nTHE BARS WERE SET KNOWING ROUGHLY WHERE THE ANSWER SITS, so here is the reasoning in advance. The slate reported a DC_n100 50/50 blend at 0.957 against the benchmark's 0.869, and a residual IR of 0.405 at iid t = 1.56. Criterion 2 is set at t >= 2.0 because that is the CONVENTIONAL significance threshold, NOT a number fitted to the observed 1.56 -- and on the prior estimate it is a bar this data probably FAILS. Setting it at 1.5 to clear a known 1.56 would be goalpost-fitting, and it is exactly what a registration exists to prevent.\n\nTHE REGISTERED BLEND IS THE TRADABLE ONE, WHICH IS WORSE THAN THE FIGURE ALREADY QUOTED. The 0.957 above came from a costless blend. This one holds constant shares between ANNUAL rebalances and pays 10bp, so it will come in LOWER. That is deliberate: simple_vs_policy_2026_08 measured what a costless daily rebalance is worth and the answer was not zero, so the graded construction has to be one a cash account can actually hold.\n\nTHE RISK-FREE RATE IS PINNED, and it is pinned because the last registration did not. simple_vs_policy_2026_08 said 'on Sharpe' and named no rate; rf=0 and realised cash then gave OPPOSITE verdicts on two of three criteria. Every Sharpe here is excess of the contemporaneous ^IRX series, and no other convention may be substituted after the fact.\n\nWHAT PASS AND FAIL MEAN. PASS = the swing families earn a place as a blended low-beta sleeve despite losing standalone, and a funded sleeve becomes arguable on evidence. FAIL = the diversification case fails on the same data that killed the standalone case, and the swing engine is done on this dataset until CRSP or forward evidence exists. Neither outcome is a trade instruction.",
+  "registered_utc": "2026-08-27T16:49:45+00:00",
+  "git_head": "6e90032",
+  "tree_dirty": true
+}

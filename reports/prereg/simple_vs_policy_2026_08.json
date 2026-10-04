@@ -1,0 +1,26 @@
+{
+  "name": "simple_vs_policy_2026_08",
+  "hypothesis": "A simple two-fund stock/bond mix, rebalanced ANNUALLY and charged the SAME 5bp round-trip cost as the policy, statistically dominates the five-bucket reference policy (bucket_policy_2026_08) over the FIXED window 2007-06-01 to 2026-08-26. Dominance means all three: the policy is EXCLUDED from the 90% Model Confidence Set built over {policy + the 8 declared simple alternatives} on Sharpe; Hansen SPA with the POLICY as benchmark returns p < 0.05, so at least one simple mix beats it once the search over the slate is priced; and the highest-Sharpe simple mix ALSO draws down less than the policy, which is the dimension the policy's own stated case rests on.",
+  "criteria": [
+    [
+      "policy_excluded_from_mcs",
+      "==",
+      1.0
+    ],
+    [
+      "spa_p_simple_vs_policy",
+      "<",
+      0.05
+    ],
+    [
+      "best_simple_also_beats_policy_on_maxdd",
+      "==",
+      1.0
+    ]
+  ],
+  "n_trials": 8,
+  "notes": "THIS IS A CONFIRMATORY TEST ON DATA I HAVE ALREADY SEEN, AND SAYING SO IS THE POINT. 60/40 did not arrive from theory -- it won inside the reported battery of bucket_policy_2026_08, which I had already read. Re-testing the winner of a look already taken is not out-of-sample evidence and this registration does not claim it is. What this test adds is exactly two things the battery lacked: REALISTIC COSTS on the simple side, and a PRICE ON THE SEARCH. It cannot add independence, and no result here should ever be quoted as an out-of-sample confirmation.\n\nWHY 60/40 IS NOT ALLOWED TO STAND ALONE. Testing it by itself would privilege a post-hoc pick and answer a question I already know the answer to. The slate is declared in advance and 60/40 is one of eight: VTI/BND at 100/0, 80/20, 70/30, 60/40, 50/50, 40/60, plus RSP 100% and SPY 100%. n_trials=8 is the honest count, and the more informative question is whether ANY simple mix beats the policy or only the one I happened to see win.\n\nTHE 60/40 IN THE PRIOR BATTERY WAS FLATTERED AND THAT IS BEING CORRECTED HERE. bucket_policy_lab.py:592 built it as 0.60*VTI + 0.40*BND, a constant mix rebalanced EVERY DAY at ZERO cost -- untradable, and the same costless-rebalancing advantage the swing work measured at +0.056 Sharpe against RSP. Every simple mix here rebalances on the last trading day of each calendar year and pays 5bp round-trip on the turnover, matching what the policy pays.\n\nTHE POLICY SIDE IS FLATTERED TOO, WHICH MAKES A SIMPLE-MIX WIN A FORTIORI. The policy return series is reused unchanged from bucket_policy_2026_08, whose validity gate FAILED: rsst_sim_corr 0.8766 against a 0.90 bar, and the simulation overstates return by 5.46pp/yr while understating vol by 21%. So the policy enters this comparison with a known upward bias. If a costed simple mix beats it anyway, the true margin is WIDER than measured. If the policy wins, the win is suspect and must NOT be read as vindication.\n\nWHAT A PASS AND A FAIL EACH MEAN, fixed now so neither can be reinterpreted later. PASS = the five-bucket structure is statistically dominated by a two-fund mix on this window, and simplification is the evidence-backed direction. FAIL = the policy survives the comparison; the complexity is not refuted by this test. Neither outcome is a trade instruction, and neither says anything about name selection inside the Value or Long-term core buckets, which is discretionary and not backtestable.\n\nREUSE, DO NOT RE-RUN. The policy series is read from reports/bucket_policy_2026_08_returns.csv as it stands. Re-running bucket_policy_lab.py is forbidden here: that registration is SPENT, its artifacts are graded, and regenerating them under a different question is how a spent bar gets quietly re-graded.",
+  "registered_utc": "2026-08-27T15:12:16+00:00",
+  "git_head": "ffd1d9b",
+  "tree_dirty": true
+}

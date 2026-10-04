@@ -1,0 +1,21 @@
+{
+  "name": "rebalance_cadence_2026_08",
+  "hypothesis": "Deleting the monthly rebalance costs nothing on the clean-slate 4-line book (VTI 28 / VXUS 30 / RSST 30 / BIL 12). Monthly rebalancing is a legacy of the retired 70/30 sleeve; RSST rebalances its trend book internally, so no sleeve in the clean-slate portfolio has a monthly cadence. Tested with bt over RSSTs full life, net of 5bps turnover cost.",
+  "criteria": [
+    [
+      "monthly_sharpe_edge_vs_annual",
+      ">=",
+      0.1
+    ],
+    [
+      "monthly_cagr_edge_vs_annual",
+      ">=",
+      0.005
+    ]
+  ],
+  "n_trials": 5,
+  "notes": "PRE-REGISTERED BAR IS FOR KEEPING MONTHLY. If monthly fails to clear BOTH, the monthly job is deleted and annual+band stands. Deliberately framed so the burden of proof is on the incumbent, not the simplification. n_trials=5 = the five cadences compared (none/annual/quarterly/monthly/band-7pp). Sample is only ~3y (RSST inception 2023-09) -- a null result here is weak evidence of no difference, which is exactly why the bar favours the simpler option.",
+  "registered_utc": "2026-08-22T00:21:56+00:00",
+  "git_head": "4012b8d",
+  "tree_dirty": true
+}

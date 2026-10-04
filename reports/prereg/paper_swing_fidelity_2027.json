@@ -1,0 +1,41 @@
+{
+  "name": "paper_swing_fidelity_2027",
+  "hypothesis": "Run forward on live prices with no money, DC_n100 BEHAVES AS THE BACKTEST PREDICTED. Graded on 2027-08-27, over the first 12 months of forward paper operation, against three point predictions measured from the spent slate's saved matrix over 2011-08-25 to 2026-08-24: annualised volatility 13.78%, beta to the equal-weight point-in-time benchmark 0.3238, and 144 entries in 15.0 years, i.e. 9.6 per year. Fidelity means all six bounds hold: the live/backtest volatility ratio sits inside [0.60, 1.60], live beta inside [0.10, 0.55], and forward entries inside [4, 16].",
+  "criteria": [
+    [
+      "vol_ratio_live_to_backtest",
+      ">=",
+      0.6
+    ],
+    [
+      "vol_ratio_live_to_backtest",
+      "<=",
+      1.6
+    ],
+    [
+      "beta_live_vs_ew",
+      ">=",
+      0.1
+    ],
+    [
+      "beta_live_vs_ew",
+      "<=",
+      0.55
+    ],
+    [
+      "entries_12mo",
+      ">=",
+      4.0
+    ],
+    [
+      "entries_12mo",
+      "<=",
+      16.0
+    ]
+  ],
+  "n_trials": 1,
+  "notes": "THIS IS NOT AN EDGE TEST, AND NO EDGE CRITERION IS REGISTERED BECAUSE THE EDGE IS NOT MEASURABLE ON ANY USEFUL HORIZON. Computed, not guessed, at t = 2 with no search penalty: distinguishing DC_n100's standalone Sharpe of 0.73 from zero needs 7.5 years; the residual IR of 0.405 that the blend case rests on needs 24.4 years; and the slate's own registered bar, a 0.10 Sharpe edge, needs 400 YEARS. Registering an edge bar here would be theatre. Nobody may later report this rail as evidence that the strategy does or does not beat the benchmark -- it cannot speak to that, by arithmetic.\n\nWHAT IT CAN DO, AND WHY THOSE ARE THE RIGHT BARS. Volatility, beta and trade frequency are POINT PREDICTIONS rather than small differences, so they converge on a real timescale: at 252 daily observations the volatility standard error is about 4.5% of the estimate, and 9.6 entries a year has a Poisson 95% band of 3.8 to 16.2. The bands here are deliberately wider than sampling error because their job is to catch a BROKEN IMPLEMENTATION or a regime break, not to police ordinary variation. A rail that fires on noise gets ignored, and an ignored rail is the failure mode the exit rail already documents.\n\nTHE BANDS CAN FAIL, WHICH WAS CHECKED RATHER THAN ASSUMED. A sleeve that silently stops trading fails the entries floor; one that accidentally becomes long-the-index fails the beta ceiling at 0.55 against a predicted 0.324; a sizing or leverage bug blows through the volatility ratio. The first swing registration shipped a criterion that could not fail -- 'the best model survives the MCS' is true by construction -- and this note exists so that mistake is not repeated by inattention.\n\nFORWARD DATA IS THE ONE PLACE A POST-HOC PICK IS LEGITIMATELY TESTABLE. DC_n100 was selected from 16 cells, which contaminates any re-test on the SAME window. It does not contaminate this one: the data did not exist when the selection was made. That is precisely why this rail is worth running while CRSP access is pending -- it and survivorship-free history are the only two sources of genuinely fresh evidence available.\n\nCONSTRUCTION, so the rail cannot silently diverge from the thing that was tested. The rail does NOT reimplement the engine. It calls swing_lib.run_family over history-to-date and reads the resulting state, so the live path and the backtested path are the SAME CODE. A parallel incremental implementation is how a live system and its backtest quietly stop agreeing, and there is no way to test that they still match except by not doing it. Sizing uses the CORRECTED swing_lib -- entries are sized off sleeve equity, not cash (fixed d4f5561).\n\nNO MONEY, NO ORDERS, AND ITS OWN LEDGER. Real prices, fake money, $2,000 nominal sleeve, 4 positions, T+1 modelled. It writes reports/paper_swing_ledger.csv and nothing else. It must NOT write paper_trades.csv, which is the owner's hand-kept log with a different schema and its own reader in paper_trader.py.\n\nA 6-MONTH READ IS DIAGNOSTIC ONLY AND IS NOT A GRADE. The grade date is 2027-08-27. Reading the bands early and calling an early miss a failure, or an early pass a success, is the goalpost move in its most tempting form, because the numbers will be sitting right there.",
+  "registered_utc": "2026-08-27T17:02:08+00:00",
+  "git_head": "3a591ea",
+  "tree_dirty": true
+}

@@ -1,0 +1,512 @@
+{
+  "name": "simple_vs_policy_2026_08",
+  "window_start": "2007-06-01",
+  "window_end": "2026-08-26",
+  "n_days": 4839,
+  "cost_bps_round_trip": 5.0,
+  "rebalance_rule": "last trading day of each calendar year, back to target",
+  "n_rebalance_dates": 19,
+  "rebalance_dates": [
+    "2007-12-31",
+    "2008-12-31",
+    "2009-12-31",
+    "2010-12-31",
+    "2011-12-30",
+    "2012-12-31",
+    "2013-12-31",
+    "2014-12-31",
+    "2015-12-31",
+    "2016-12-30",
+    "2017-12-29",
+    "2018-12-31",
+    "2019-12-31",
+    "2020-12-31",
+    "2021-12-31",
+    "2022-12-30",
+    "2023-12-29",
+    "2024-12-31",
+    "2025-12-31"
+  ],
+  "construction": "constant shares between rebalances -- weights DRIFT; NOT the daily-rebalanced costless 0.60*VTI+0.40*BND of bucket_policy_lab.py:592",
+  "policy_source": "reports/bucket_policy_2026_08_returns.csv column 'policy' (reused, not re-run)",
+  "n_trials": 8,
+  "criterion": "sharpe",
+  "rf_mode": "irx",
+  "rf_source": "contemporaneous ^IRX via swing_lib.daily_cash_rate -- the same construction bucket_policy_lab used for policy_sharpe_excess_cash",
+  "rf_ann_realised": 0.014579355230497774,
+  "policy_excluded_from_mcs": 0.0,
+  "spa_p_simple_vs_policy": 0.184,
+  "best_simple_also_beats_policy_on_maxdd": 1.0,
+  "policy_sharpe": 0.5509102733655468,
+  "policy_sharpe_rf0": 0.6446098190241171,
+  "policy_maxdd": -0.44544502654079654,
+  "policy_cagr": 0.09217849692448832,
+  "policy_vol_ann": 0.1556291483385054,
+  "best_simple_name": "vti_bnd_40_60",
+  "best_simple_sharpe": 0.6342572681310726,
+  "best_simple_sharpe_rf0": 0.8131054750882338,
+  "best_simple_maxdd": -0.21488215229382213,
+  "best_simple_name_rf0": "vti_bnd_40_60",
+  "best_simple_sharpe_rf0_basis": 0.8131054750882338,
+  "sharpe_edge_best_minus_policy": 0.08334699476552587,
+  "sharpe_edge_best_minus_policy_rf0": 0.16849565606411676,
+  "maxdd_comparison": "abs(best_simple) < abs(policy) -> best_simple is SHALLOWER: 0.2149 vs 0.4454",
+  "maxdd_gap_uncertainty": {
+    "statistic": "abs(policy maxdd) - abs(maxdd of the Sharpe-selected simple mix)",
+    "selection_redone_inside_each_replicate": true,
+    "by_block_size": {
+      "10": {
+        "point": 0.23056287424697441,
+        "mean": 0.11296441663165017,
+        "lo": -0.10108730210029127,
+        "hi": 0.25246395052566845,
+        "prob_le_zero": 0.1125,
+        "reps": 2000,
+        "block_size": 10,
+        "seed": 42
+      },
+      "252": {
+        "point": 0.23056287424697441,
+        "mean": 0.12320040860422982,
+        "lo": -0.11471679593861217,
+        "hi": 0.28104831796859736,
+        "prob_le_zero": 0.209,
+        "reps": 2000,
+        "block_size": 252,
+        "seed": 42
+      }
+    },
+    "point": 0.23056287424697441
+  },
+  "maxdd_criterion_note": "The registered criterion is a POINT comparison of two single-path max drawdowns and it is graded as one -- redefining it after the fact would be the goalpost move the registration exists to stop. It was however the only one of the three metrics reported with no uncertainty and no price on the 8-way search that chose the challenger, standing beside two bootstrapped p-values as though it carried the same weight. maxdd_gap_uncertainty adds both: a stationary-bootstrap distribution of abs(policy maxdd) - abs(challenger maxdd) with the SHARPE PICK REDONE INSIDE EVERY REPLICATE. Read prob_le_zero as the share of resampled histories in which the search-selected mix does NOT draw down less than the policy. Two block lengths are reported because a drawdown is a path statistic and 10-day blocks cannot reassemble a 14-month 2008-style decline.",
+  "mcs_size_alpha": 0.1,
+  "mcs_confidence": 0.9,
+  "mcs_included": [
+    "policy",
+    "rsp_100",
+    "spy_100",
+    "vti_bnd_100_00",
+    "vti_bnd_40_60",
+    "vti_bnd_50_50",
+    "vti_bnd_60_40",
+    "vti_bnd_70_30",
+    "vti_bnd_80_20"
+  ],
+  "mcs_excluded": [],
+  "mcs_pvalues": {
+    "rsp_100": 0.3185,
+    "vti_bnd_100_00": 0.3185,
+    "vti_bnd_80_20": 0.3185,
+    "vti_bnd_70_30": 0.39575,
+    "spy_100": 0.44305,
+    "vti_bnd_60_40": 0.44305,
+    "policy": 0.44305,
+    "vti_bnd_50_50": 0.44305,
+    "vti_bnd_40_60": 1.0
+  },
+  "mcs_stability": {
+    "graded_seed": 42,
+    "reps": 20000,
+    "criterion": "sharpe",
+    "policy_p": 0.44305,
+    "mc_stderr_at_reps": 0.0035125254269542305,
+    "distance_to_bar_in_mc_sigmas": 97.66477343267643,
+    "seed_sweep": {
+      "42": {
+        "policy_p": 0.44305,
+        "excluded": false,
+        "included": [
+          "policy",
+          "rsp_100",
+          "spy_100",
+          "vti_bnd_100_00",
+          "vti_bnd_40_60",
+          "vti_bnd_50_50",
+          "vti_bnd_60_40",
+          "vti_bnd_70_30",
+          "vti_bnd_80_20"
+        ]
+      },
+      "7": {
+        "policy_p": 0.43695,
+        "excluded": false,
+        "included": [
+          "policy",
+          "rsp_100",
+          "spy_100",
+          "vti_bnd_100_00",
+          "vti_bnd_40_60",
+          "vti_bnd_50_50",
+          "vti_bnd_60_40",
+          "vti_bnd_70_30",
+          "vti_bnd_80_20"
+        ]
+      },
+      "123": {
+        "policy_p": 0.45235,
+        "excluded": false,
+        "included": [
+          "policy",
+          "rsp_100",
+          "spy_100",
+          "vti_bnd_100_00",
+          "vti_bnd_40_60",
+          "vti_bnd_50_50",
+          "vti_bnd_60_40",
+          "vti_bnd_70_30",
+          "vti_bnd_80_20"
+        ]
+      },
+      "2026": {
+        "policy_p": 0.4428,
+        "excluded": false,
+        "included": [
+          "policy",
+          "rsp_100",
+          "spy_100",
+          "vti_bnd_100_00",
+          "vti_bnd_40_60",
+          "vti_bnd_50_50",
+          "vti_bnd_60_40",
+          "vti_bnd_70_30",
+          "vti_bnd_80_20"
+        ]
+      },
+      "31337": {
+        "policy_p": 0.4536,
+        "excluded": false,
+        "included": [
+          "policy",
+          "rsp_100",
+          "spy_100",
+          "vti_bnd_100_00",
+          "vti_bnd_40_60",
+          "vti_bnd_50_50",
+          "vti_bnd_60_40",
+          "vti_bnd_70_30",
+          "vti_bnd_80_20"
+        ]
+      }
+    },
+    "policy_p_min": 0.43695,
+    "policy_p_max": 0.4536,
+    "binary_unanimous_across_seeds": true
+  },
+  "mcs_criterion_note": "The MCS and the SPA are now built ON SHARPE, which is what the registration's hypothesis says, via stats_lib.sharpe_losses: each series' excess return is divided by its own sd, so mean(-loss)*sqrt(252) IS the annualised Sharpe (checked on this panel at run time by assert_sharpe_loss_identity). The previously shipped run passed loss = -return and therefore graded MEAN RETURN. That was not a near-miss: on this window the highest-Sharpe mix (vti_bnd_40_60) is the LOWEST-CAGR series of the nine, so a mean-return test cannot see the effect the registration is about. The mean-return numbers are kept below under 'mean_return_basis', where mcs_included and cagr_rank are COMPUTED, not asserted -- compare them rather than trusting any prose. The artifact's previous claim, 'the survivors are the four highest-CAGR series', was FALSE of the run that shipped it (reps=1000, seed=42: survivors policy, rsp_100, spy_100, vti_bnd_100_00; four highest CAGR spy_100, vti_bnd_100_00, rsp_100, vti_bnd_80_20). vti_bnd_80_20 out-earned the policy on CAGR and was eliminated anyway, so that MCS was never a return ranking -- MCS eliminates on the DISTRIBUTION of loss differentials, and a series can out-earn a survivor and still be thrown out. Its companion claim, that every excluded series had a higher Sharpe than the policy, WAS true. Separately, that reps=1000 mean-return run was not converged: at reps=20000 the same mean-return MCS puts the policy's p at ~0.096 and EXCLUDES it, so the shipped 'false' was on the wrong side of its own limit.",
+  "mean_return_basis": {
+    "why": "what the shipped construction computed: loss = -return, i.e. a test of MEAN RETURN, reported so the criterion change is auditable rather than silent",
+    "criterion": "mean",
+    "mcs_included": [
+      "rsp_100",
+      "spy_100",
+      "vti_bnd_100_00"
+    ],
+    "mcs_excluded": [
+      "policy",
+      "vti_bnd_40_60",
+      "vti_bnd_50_50",
+      "vti_bnd_60_40",
+      "vti_bnd_70_30",
+      "vti_bnd_80_20"
+    ],
+    "mcs_pvalues": {
+      "vti_bnd_80_20": 0.06745,
+      "vti_bnd_70_30": 0.06745,
+      "vti_bnd_60_40": 0.0682,
+      "vti_bnd_50_50": 0.0721,
+      "vti_bnd_40_60": 0.0742,
+      "policy": 0.0963,
+      "rsp_100": 0.7585,
+      "vti_bnd_100_00": 0.91965,
+      "spy_100": 1.0
+    },
+    "policy_excluded_from_mcs": 1.0,
+    "spa_p": 0.136,
+    "cagr_rank": [
+      "spy_100",
+      "vti_bnd_100_00",
+      "rsp_100",
+      "vti_bnd_80_20",
+      "policy",
+      "vti_bnd_70_30",
+      "vti_bnd_60_40",
+      "vti_bnd_50_50",
+      "vti_bnd_40_60"
+    ]
+  },
+  "rf_sensitivity": {
+    "why": "the risk-free rate is part of the definition of Sharpe and the registration names none. This grid shows what it decides. Both statistical criteria PASS at rf=0 and FAIL at every rate at or above roughly 1%/yr, and the IDENTITY of the best simple mix changes above ~2%/yr. The graded row is the realised ^IRX series, not any row here.",
+    "graded_rf": "realised ^IRX (1.4579%/yr average)",
+    "flat_grid": [
+      {
+        "rf_ann_flat": 0.0,
+        "best_simple_name": "vti_bnd_40_60",
+        "best_simple_sharpe": 0.8131054750882338,
+        "policy_sharpe": 0.6446098190241171,
+        "sharpe_edge": 0.16849565606411676,
+        "mcs_policy_p": 0.0566,
+        "policy_excluded_from_mcs": 1.0,
+        "spa_p": 0.0162
+      },
+      {
+        "rf_ann_flat": 0.01,
+        "best_simple_name": "vti_bnd_40_60",
+        "best_simple_sharpe": 0.6904517954054901,
+        "policy_sharpe": 0.5803545037007353,
+        "sharpe_edge": 0.1100972917047548,
+        "mcs_policy_p": 0.2477,
+        "policy_excluded_from_mcs": 0.0,
+        "spa_p": 0.09065
+      },
+      {
+        "rf_ann_flat": 0.015,
+        "best_simple_name": "vti_bnd_40_60",
+        "best_simple_sharpe": 0.6291249555641183,
+        "policy_sharpe": 0.5482268460390446,
+        "sharpe_edge": 0.0808981095250737,
+        "mcs_policy_p": 0.46285,
+        "policy_excluded_from_mcs": 0.0,
+        "spa_p": 0.19715
+      },
+      {
+        "rf_ann_flat": 0.02,
+        "best_simple_name": "vti_bnd_40_60",
+        "best_simple_sharpe": 0.5677981157227466,
+        "policy_sharpe": 0.5160991883773536,
+        "sharpe_edge": 0.05169892734539305,
+        "mcs_policy_p": 0.7384,
+        "policy_excluded_from_mcs": 0.0,
+        "spa_p": 0.4016
+      },
+      {
+        "rf_ann_flat": 0.025,
+        "best_simple_name": "vti_bnd_50_50",
+        "best_simple_sharpe": 0.5099737765335496,
+        "policy_sharpe": 0.4839715307156633,
+        "sharpe_edge": 0.026002245817886294,
+        "mcs_policy_p": 0.9478,
+        "policy_excluded_from_mcs": 0.0,
+        "spa_p": 0.65295
+      },
+      {
+        "rf_ann_flat": 0.035,
+        "best_simple_name": "spy_100",
+        "best_simple_sharpe": 0.4381129183384751,
+        "policy_sharpe": 0.41971621539228154,
+        "sharpe_edge": 0.018396702946193555,
+        "mcs_policy_p": 0.95085,
+        "policy_excluded_from_mcs": 0.0,
+        "spa_p": 0.72885
+      }
+    ]
+  },
+  "spa_benchmark": "policy",
+  "spa_candidates": [
+    "vti_bnd_100_00",
+    "vti_bnd_80_20",
+    "vti_bnd_70_30",
+    "vti_bnd_60_40",
+    "vti_bnd_50_50",
+    "vti_bnd_40_60",
+    "rsp_100",
+    "spy_100"
+  ],
+  "spa_pvalues": {
+    "lower": 0.1464,
+    "consistent": 0.184,
+    "upper": 0.184
+  },
+  "spa_verdict": "no candidate beats the benchmark once the search is priced in",
+  "spa_n_obs": 4839,
+  "simple_metrics": {
+    "vti_bnd_100_00": {
+      "sharpe": 0.534643688698253,
+      "sharpe_rf0": 0.6078536188878874,
+      "cagr": 0.10647430039863837,
+      "maxdd": -0.5545375228358845,
+      "vol_ann": 0.19916840287907736,
+      "n_obs": 4839
+    },
+    "vti_bnd_80_20": {
+      "sharpe": 0.5617706013849886,
+      "sharpe_rf0": 0.6552922410818246,
+      "cagr": 0.09415646504414132,
+      "maxdd": -0.452050040567761,
+      "vol_ann": 0.15591234704443957,
+      "n_obs": 4839
+    },
+    "vti_bnd_70_30": {
+      "sharpe": 0.5780377907304267,
+      "sharpe_rf0": 0.6854986584232884,
+      "cagr": 0.08739664030959049,
+      "maxdd": -0.3966039009169179,
+      "vol_ann": 0.13568889490234617,
+      "n_obs": 4839
+    },
+    "vti_bnd_60_40": {
+      "sharpe": 0.5963171773362465,
+      "sharpe_rf0": 0.7215670426893908,
+      "cagr": 0.08026916985410426,
+      "maxdd": -0.33828171448324884,
+      "vol_ann": 0.11641798539508662,
+      "n_obs": 4839
+    },
+    "vti_bnd_50_50": {
+      "sharpe": 0.6160161069139306,
+      "sharpe_rf0": 0.7644293064518164,
+      "cagr": 0.0727931438464322,
+      "maxdd": -0.27711804583727406,
+      "vol_ann": 0.098248994659421,
+      "n_obs": 4839
+    },
+    "vti_bnd_40_60": {
+      "sharpe": 0.6342572681310726,
+      "sharpe_rf0": 0.8131054750882338,
+      "cagr": 0.06498413462584085,
+      "maxdd": -0.21488215229382213,
+      "vol_ann": 0.08153037092622108,
+      "n_obs": 4839
+    },
+    "rsp_100": {
+      "sharpe": 0.47137439174298507,
+      "sharpe_rf0": 0.540836858260987,
+      "cagr": 0.09576905852689954,
+      "maxdd": -0.5992280843730238,
+      "vol_ann": 0.20998115715042884,
+      "n_obs": 4839
+    },
+    "spy_100": {
+      "sharpe": 0.5416243431880713,
+      "sharpe_rf0": 0.6155366534358135,
+      "cagr": 0.10731388921243945,
+      "maxdd": -0.551894353353469,
+      "vol_ann": 0.1972678569797794,
+      "n_obs": 4839
+    }
+  },
+  "simple_diagnostics": {
+    "vti_bnd_100_00": {
+      "targets": {
+        "VTI": 1.0
+      },
+      "n_assets": 1,
+      "n_rebalances": 19,
+      "total_turnover": 0.0,
+      "total_cost_frac_of_initial": 0.0,
+      "max_weight_drift_from_target": 0.0
+    },
+    "vti_bnd_80_20": {
+      "targets": {
+        "VTI": 0.8,
+        "BND": 0.2
+      },
+      "n_assets": 2,
+      "n_rebalances": 19,
+      "total_turnover": 0.4614590579072582,
+      "total_cost_frac_of_initial": 0.00047345702578216307,
+      "max_weight_drift_from_target": 0.12599449356628067
+    },
+    "vti_bnd_70_30": {
+      "targets": {
+        "VTI": 0.7,
+        "BND": 0.3
+      },
+      "n_assets": 2,
+      "n_rebalances": 19,
+      "total_turnover": 0.6051094741208065,
+      "total_cost_frac_of_initial": 0.0006029750257514843,
+      "max_weight_drift_from_target": 0.15329622283005795
+    },
+    "vti_bnd_60_40": {
+      "targets": {
+        "VTI": 0.6,
+        "BND": 0.4
+      },
+      "n_assets": 2,
+      "n_rebalances": 19,
+      "total_turnover": 0.6921980512487442,
+      "total_cost_frac_of_initial": 0.0006666731148191684,
+      "max_weight_drift_from_target": 0.16327677251864192
+    },
+    "vti_bnd_50_50": {
+      "targets": {
+        "VTI": 0.5,
+        "BND": 0.5
+      },
+      "n_assets": 2,
+      "n_rebalances": 19,
+      "total_turnover": 0.7229203873054074,
+      "total_cost_frac_of_initial": 0.0006701461624378434,
+      "max_weight_drift_from_target": 0.15924613981326757
+    },
+    "vti_bnd_40_60": {
+      "targets": {
+        "VTI": 0.4,
+        "BND": 0.6
+      },
+      "n_assets": 2,
+      "n_rebalances": 19,
+      "total_turnover": 0.6968826111052707,
+      "total_cost_frac_of_initial": 0.0006195272915756985,
+      "max_weight_drift_from_target": 0.14372145918718132
+    },
+    "rsp_100": {
+      "targets": {
+        "RSP": 1.0
+      },
+      "n_assets": 1,
+      "n_rebalances": 19,
+      "total_turnover": 0.0,
+      "total_cost_frac_of_initial": 0.0,
+      "max_weight_drift_from_target": 0.0
+    },
+    "spy_100": {
+      "targets": {
+        "SPY": 1.0
+      },
+      "n_assets": 1,
+      "n_rebalances": 19,
+      "total_turnover": 0.0,
+      "total_cost_frac_of_initial": 0.0,
+      "max_weight_drift_from_target": 0.0
+    }
+  },
+  "boot": {
+    "reps": 20000,
+    "block_size": 10,
+    "seed": 42,
+    "mc_stderr_on_mcs_policy_p": 0.0035125254269542305,
+    "why_not_1000": "at reps=1000 the MC standard error on a p near the 0.10 bar is ~0.010, so the graded binary was decided by simulation noise from an unregistered seed"
+  },
+  "registered_criteria": [
+    [
+      "policy_excluded_from_mcs",
+      "==",
+      1.0
+    ],
+    [
+      "spa_p_simple_vs_policy",
+      "<",
+      0.05
+    ],
+    [
+      "best_simple_also_beats_policy_on_maxdd",
+      "==",
+      1.0
+    ]
+  ],
+  "graded_by": "the controller -- this lab does NOT call prereg.grade()",
+  "flattered_daily_6040": {
+    "source": "reports/bucket_policy_2026_08_returns.csv column 'vti_bnd_6040'",
+    "construction": "0.60*VTI + 0.40*BND daily, zero cost -- untradable",
+    "sharpe": 0.582736034991301,
+    "maxdd": -0.3499249604881758,
+    "cagr": 0.0809996323785116,
+    "tradable_sharpe": 0.5963171773362465,
+    "tradable_maxdd": -0.33828171448324884,
+    "tradable_cagr": 0.08026916985410426,
+    "sharpe_gap_tradable_minus_flattered": 0.013581142344945452,
+    "total_cost_bps": 6.666731148191684,
+    "note": "The registration assumed the daily costless build FLATTERED 60/40. On 2007-06 to 2026-08 it did the opposite: the tradable annual-rebalance build scores a HIGHER Sharpe and a SHALLOWER drawdown. Letting the mix drift equity-heavy through the bull run outweighed the daily rebalancing premium, and 5bp on 19 rebalances is near-zero drag."
+  }
+}

@@ -1,0 +1,29 @@
+numpy
+pandas
+yfinance
+
+# Added 2026-08-20. All three were imported by code written on the MacBook and never
+# declared, so this machine ran the pulled modules with them absent -- and two of the
+# three fail QUIET rather than loudly:
+#
+#   race_lib.xirr_return() catches ImportError and returns None, so the money-weighted
+#   return simply does not appear. Nothing errors, nothing logs, and the one number that
+#   answers "did the money actually grow" is missing rather than wrong.
+#
+#   breaks.py and stats_lib.py import theirs inside the functions that need them, so a
+#   lab only fails at the point it reaches for the machinery.
+#
+# stats_lib is the multiple-testing machinery (SPA/StepM/MCS, bootstrap Sharpe CIs) that
+# the research doctrine leans on; breaks.py is change-point detection. Missing them does
+# not make a backtest wrong, it makes it UNAUDITED, which is the failure mode the
+# 2026-08-19 universe correction was about.
+arch          # bootstrap: SPA, RealityCheck, StepM, MCS  -- stats_lib.py
+pyxirr        # money-weighted return                     -- race_lib.py
+ruptures      # change-point detection (Binseg, PELT)     -- breaks.py
+
+# Added 2026-09-08. Same failure mode as the block above, one more instance: bt is
+# imported at module scope by rebalance_cadence_test.py and was never declared, so a
+# fresh clone fails at COLLECTION -- pytest never reaches the other 137 tests. CI now
+# runs the suite from a clean environment on every push, which is the only thing that
+# actually catches this class of omission.
+bt            # rebalance-cadence comparison             -- rebalance_cadence_test.py

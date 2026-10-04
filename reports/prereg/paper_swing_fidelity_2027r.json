@@ -1,0 +1,41 @@
+{
+  "name": "paper_swing_fidelity_2027r",
+  "hypothesis": "Run forward on live prices with no money, DC_n100 BEHAVES AS ITS OWN BACKTEST DISTRIBUTION PREDICTS. Graded on 2027-08-27 over the first 12 months of forward paper operation. Bands are calibrated to the EMPIRICAL distribution across the 14 non-overlapping calendar years of the spent slate's saved matrix, padded 15%, NOT to an iid standard error: annualised volatility is scored as a ratio to the MEDIAN ANNUAL volatility of 10.77% and must fall inside [0.55, 1.79]; beta to the equal-weight point-in-time benchmark must fall inside [0.11, 0.90]; and forward entries must fall inside [2, 16]. All six bounds hold, or it is a FAIL.",
+  "criteria": [
+    [
+      "vol_ratio_live_to_median_annual",
+      ">=",
+      0.55
+    ],
+    [
+      "vol_ratio_live_to_median_annual",
+      "<=",
+      1.79
+    ],
+    [
+      "beta_live_vs_ew",
+      ">=",
+      0.11
+    ],
+    [
+      "beta_live_vs_ew",
+      "<=",
+      0.9
+    ],
+    [
+      "entries_12mo",
+      ">=",
+      2.0
+    ],
+    [
+      "entries_12mo",
+      "<=",
+      16.0
+    ]
+  ],
+  "n_trials": 1,
+  "notes": "THIS REPLACES paper_swing_fidelity_2027, WHICH WAS SUPERSEDED THE DAY IT WAS WRITTEN, BEFORE ANY FORWARD EVIDENCE EXISTED. The full reason, the measurements and the argument that this is not a goalpost move are in reports/prereg/SUPERSEDED_paper_swing_fidelity_2027.md. The superseded JSON is left byte-identical in git. Short version: its bands were calibrated on 15-year POOLED statistics and scored on a single 252-day window, and at least 6 of 14 calendar years breach at least one of them with byte-identical CORRECT code. The beta band alone breached 5 of 14. The 252 days ending 2026-08-24, immediately before the rail's first bar, would have FAILED the volatility band outright.\n\nTHIS IS THE ONE RECALIBRATION. It is made with a 2-row ledger and no computable forward statistic. Once forward data accumulates, no further recalibration is permitted; a second one with a ledger in hand would be the goalpost move this registration exists to avoid.\n\nWHY THE POOLED FIGURES WERE THE WRONG TARGET. Pooled volatility and beta are variance-weighted, so crisis periods dominate them: 2020 ran beta 0.20 at 16.4% volatility. The pooled beta of 0.3238 sits BELOW 12 of the 14 annual betas, and the pooled volatility of 13.78% is 28% above the median annual figure. A grade that reads ONE year must be scored against what a typical YEAR looks like, not against an average dominated by the atypical ones.\n\nMEASURED INPUTS, all from the spent matrix, none assumed. Annual volatility: median 10.77%, range 7.4% to 17.7%. Annual beta: median 0.4368, range 0.20 to 0.81. Entries per year: mean 9.9, median 10, range 3 to 14, dispersion factor 0.82 (very slightly UNDER-dispersed relative to Poisson, so the Poisson band was close but its floor of 4 still cut off 2017's 3 entries).\n\nWHAT THESE BANDS CAN AND CANNOT DO, stated narrowly on purpose. They catch GROSS BREAKAGE: a sleeve that stops trading fails the entries floor; one that drifts long-the-index fails the beta ceiling at 0.90; a sizing or leverage bug blows through the volatility ratio in either direction. They do NOT detect subtle drift, and no band scored on a single 252-day window could -- the year-to-year spread of this strategy's own statistics is simply wider than any subtle defect would be. Claiming otherwise is what the superseded version did.\n\nSTILL NOT AN EDGE TEST, and still no edge criterion, for the same arithmetic as before: separating DC_n100's 0.73 Sharpe from zero needs 7.5 years, the residual IR of 0.405 needs 24.4, and the slate's own 0.10 Sharpe edge bar needs 400. Nobody may quote this rail as evidence the strategy does or does not beat its benchmark.\n\nA COVERAGE NUMBER THAT COULD GIVE FALSE COMFORT, recorded here so it is not misread. The rail logs a per-day `coverage` field reading about 0.956. That is the fraction of CURRENT point-in-time members that are priceable. The slate's panel over the full 15-year union prices only 632 of 820 names -- 77.1%, with 188 unpriceable (AABA, ABC, ABMD, ADS, AET, AGN, AKS, ALTR and others). Two different denominators. The rail's 95.6% is the easier one and must never be quoted as the project's survivorship coverage.",
+  "registered_utc": "2026-08-27T18:28:53+00:00",
+  "git_head": "1f643ab",
+  "tree_dirty": true
+}

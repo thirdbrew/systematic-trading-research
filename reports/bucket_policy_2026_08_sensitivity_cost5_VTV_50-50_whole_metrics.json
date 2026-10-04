@@ -1,0 +1,113 @@
+{
+  "window_start": "2007-06-01",
+  "window_end": "2026-08-26",
+  "n_days": 4840,
+  "cost_bps_round_trip": 5.0,
+  "value_proxy": "VTV",
+  "system_split_vti_rsst": [
+    0.5,
+    0.5
+  ],
+  "policy_sharpe": 0.6495599408439834,
+  "policy_cagr": 0.093881160229496,
+  "policy_maxdd": -0.4404196018287221,
+  "policy_vol_ann": 0.15722867718435804,
+  "vti_sharpe": 0.6078535625093947,
+  "vti_cagr": 0.10647428417573979,
+  "vti_maxdd": -0.5545376567207762,
+  "sharpe_edge_vs_vti": 0.04170637833458868,
+  "maxdd_edge_vs_vti": 0.11411805489205407,
+  "rsst_sim_corr": 0.8766327005283316,
+  "rsst_live_days": 745,
+  "rsst_spliced_from": "2023-09-07",
+  "n_rebalances": 4,
+  "avg_turnover_per_rebalance": 0.0770834756559974,
+  "total_turnover": 0.30833390262398963,
+  "rsst_expense_ratio_charged": 0.0099,
+  "benchmarks": {
+    "vti": {
+      "sharpe": 0.6078535625093947,
+      "cagr": 0.10647428417573979,
+      "maxdd": -0.5545376567207762,
+      "n_obs": 4839,
+      "vol_ann": 0.1991683946606811
+    },
+    "spy": {
+      "sharpe": 0.6155363989255995,
+      "cagr": 0.10731386481262506,
+      "maxdd": -0.5518942429885467,
+      "n_obs": 4839,
+      "vol_ann": 0.19726792336712662
+    },
+    "rsp": {
+      "sharpe": 0.5408369677587601,
+      "cagr": 0.09576906420177012,
+      "maxdd": -0.5992280247084323,
+      "n_obs": 4839,
+      "vol_ann": 0.20998110058119995
+    },
+    "vti_bnd_6040": {
+      "sharpe": 0.7029682361192231,
+      "cagr": 0.08099961493367958,
+      "maxdd": -0.3499249696669031,
+      "n_obs": 4839,
+      "vol_ann": 0.12127684947313143
+    }
+  },
+  "registered_criteria": [
+    [
+      "sharpe_edge_vs_vti",
+      ">=",
+      0.0
+    ],
+    [
+      "maxdd_edge_vs_vti",
+      ">",
+      0.0
+    ],
+    [
+      "rsst_sim_corr",
+      ">=",
+      0.9
+    ]
+  ],
+  "graded_by": "grade_bucket_policy.py -> reports/bucket_policy_2026_08_grade.md",
+  "sim_vs_real_diagnostics": {
+    "overlap_days": 745,
+    "sim_cum_return": 0.9391842570803668,
+    "real_cum_return": 0.6996421693266399,
+    "sim_cagr": 0.2510901373644818,
+    "real_cagr": 0.19651895530614705,
+    "cagr_gap_sim_minus_real": 0.05457118205833478,
+    "sim_vol_ann": 0.1888771376295688,
+    "real_vol_ann": 0.24037224450543748,
+    "vol_ratio_sim_over_real": 0.785769330473994,
+    "sim_maxdd": -0.2288711533766603,
+    "real_maxdd": -0.30801692206321796,
+    "ols_beta_sim_on_real": 0.6888310901657568,
+    "ols_alpha_bp_per_day": 3.899775495138131,
+    "corr_spy_vs_real": 0.8470628496938916,
+    "corr_sim_vs_real": 0.8766327005283316,
+    "corr_bought_by_the_sleeve": 0.02956985083444008
+  },
+  "policy_sharpe_excess_cash": 0.5568107320982574,
+  "vti_sharpe_excess_cash": 0.5346436292921645,
+  "mean_cash_rate_ann": 0.014579355230497774,
+  "sharpe_edge_vs_vti_excess_cash": 0.02216710280609291,
+  "breakeven_rf_ann": 0.031140756702647487,
+  "counterfactual_system_all_vti": {
+    "sharpe_edge_vs_vti": 0.0319309803669483,
+    "maxdd_edge_vs_vti": 0.10643815674310719,
+    "policy_sharpe": 0.639784542876343,
+    "policy_maxdd": -0.44809949997766896,
+    "share_of_sharpe_edge_from_sim_leg": 0.23438616245259705
+  },
+  "policy_sharpe_ci95": [
+    0.251107980015431,
+    1.0448167648884072
+  ],
+  "vti_sharpe_ci95": [
+    0.2082957519725046,
+    0.9959500457159317
+  ]
+}

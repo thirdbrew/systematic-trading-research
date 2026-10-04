@@ -1,0 +1,26 @@
+{
+  "name": "bucket_policy_2026_08",
+  "hypothesis": "A five-bucket reference policy, held mechanically with its own +/-10pp bucket drift band and its 5%-of-total idle-cash deployment rule, delivers a Sharpe at least equal to VTI buy-and-hold AND a strictly shallower maximum drawdown, net of 5bp round-trip costs, over the FIXED window 2007-06-01 to 2026-08-26 (pinned by BIL's 2007-05-30 inception, the binding constraint). Buckets are proxied by broad indices that require NO name selection, because this tests the POLICY STRUCTURE and not discretionary stock picking: System 30% = the VTI+RSST return stack at an 81/19 dollar ratio, Value 30% = VTV, Long-term core 25% = 80% VIG + 20% BND, Speculative 0% = nothing, Cash 15% = contemporaneous ^IRX with negatives clamped to zero.",
+  "criteria": [
+    [
+      "sharpe_edge_vs_vti",
+      ">=",
+      0.0
+    ],
+    [
+      "maxdd_edge_vs_vti",
+      ">",
+      0.0
+    ],
+    [
+      "rsst_sim_corr",
+      ">=",
+      0.9
+    ]
+  ],
+  "n_trials": 1,
+  "notes": "SCOPE, stated so it cannot be quietly widened later. This measures the policy STRUCTURE only. It says NOTHING about name selection inside the Value and Long-term core buckets, which is discretionary judgment and not backtestable, or about any real portfolio. A pass does not mean a portfolio performed; it means the written policy would have.\n\nWHY THE BUCKETS ARE PROXIED BY INDICES. Any literal ticker list chosen today is a list of TODAY's survivors. Running one back to 2007 would be survivorship bias of exactly the kind reports/survivorship_impact_2026-08-18.md already caught in this repo -- it turned momentum's edge from +0.27 to -0.17 and a parameter sweep from 12-of-12 to 0-of-12. The named lists MUST NOT be used as the base case. If they are reported at all it is as a clearly labelled biased upper bound, never as the graded result.\n\nWHY rsst_sim_corr IS A CRITERION AND NOT A FOOTNOTE. RSST has 746 live days (inception 2023-09-06) against a 19-year window, so 96% of the System bucket's history is SIMULATED (100% US equity + 100% managed-futures trend on SPY/TLT/GLD/DBC/IEF, financed at BIL+60bp, per stack_test.py's construction). If that simulation does not track the real fund, the System bucket is fiction and criteria 1 and 2 are measuring nothing. This gate is what makes the backtest falsifiable on its own construction rather than only on its result.\n\nn_trials=1 IS A CLAIM, NOT A CONVENIENCE. One specification is declared here, in advance, and it is the graded one. Sensitivity runs (cost at 10 and 20bp, the Value proxy at IWD/RPV, rebalance-breaching-bucket-only, and the System split at 50/50) are ROBUSTNESS REPORTING. None of them may be substituted for the base case, and picking the best of them afterwards would be a five-trial search wearing a one-trial label. Deflated Sharpe is reported in the battery for information; it is deliberately NOT a criterion, because at n=1 it would be a bar that cannot fail -- the same defect that made the swing slate's first MCS criterion vacuous.\n\nDIRECTION OF THE EXPECTED ANSWER, recorded now so a miss cannot be reframed as a hit. HANDOFF section 5 already concedes the policy loses on raw return to equal-weight (+11.1% vs +19.2% CAGR point-in-time) and claims drawdown as the honest remaining case (-23% vs -40%). So criterion 2 is the one the policy is SUPPOSED to pass and criterion 1 is the one genuinely at risk. If criterion 2 fails, the stated case for the whole diversified structure fails with it.",
+  "registered_utc": "2026-08-27T12:30:24+00:00",
+  "git_head": "d4f5561",
+  "tree_dirty": true
+}

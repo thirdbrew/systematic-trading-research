@@ -1,0 +1,26 @@
+{
+  "name": "swing_slate_2026_08",
+  "hypothesis": "At least one of four long-only swing families (pullback-in-uptrend, positive-shock drift, Donchian breakout, vol-contraction breakout) beats equal-weight point-in-time S&P 500 buy-and-hold on Sharpe, net of 10bp round-trip costs, over the FIXED window 2011-08-25 to 2026-08-25, in a 4-position $2,000 cash-account sleeve with T+1 settlement modeled.",
+  "criteria": [
+    [
+      "sharpe_edge",
+      ">=",
+      0.1
+    ],
+    [
+      "deflated_sharpe",
+      ">",
+      0.0
+    ],
+    [
+      "benchmark_excluded_from_mcs",
+      "==",
+      1.0
+    ]
+  ],
+  "n_trials": 16,
+  "notes": "16 cells = 4 families x 4 parameter values; EVERY cell run is counted. Cost sensitivity (5/10/20bp) is a stress test on the winning cell, NOT additional trials, and does not move the 10bp bar. Power: min_backtest_length(16, target_sharpe=0.6) = 15.4y on a 15y window, so a null below true Sharpe ~0.6 is UNINFORMATIVE, not evidence of absence. Expected outcome is a null: 20 pure-noise strategies top out near Sharpe 1.1 (test_stats_lib.py), so at 16 trials the deflated bar sits near 1.0, not 0.5. PD is a PRICE-BASED SHOCK PROXY, not PEAD -- free 15y earnings-surprise data does not exist for this project. DC at n=100 and n=200 have no time-stop and can hold for a year; if only those clear, the finding is long-horizon trend, not swing. WINDOW: fixed at 2011-08-25 to 2026-08-25 and pinned in swing_lab.WINDOW_END. A pre-registration with a floating window is a bar that can still move. BENCHMARK: the equal-weight series is POINT-IN-TIME -- the cross-sectional mean of the daily returns of index members ON THAT DAY, per swing_lab.benchmark(). It is NOT the construction used by robustness.py, whose `stocks` list is static and therefore averages names before they joined the index and after they left. The two are different statistics and their 'beat equal-weight' numbers are NOT comparable; section 4.13's '0 of 12 cells' was measured against the static version. GRADED CANDIDATE: the cell with the highest net Sharpe, selected AFTER the run from all 16. That post-hoc selection is exactly what deflated_sharpe at n_trials=16 and the Model Confidence Set correct for; no other cell may be substituted afterwards, and a second-best cell clearing the bar is not a pass.",
+  "registered_utc": "2026-08-26T02:05:15+00:00",
+  "git_head": "5965934",
+  "tree_dirty": true
+}
