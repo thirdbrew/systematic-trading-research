@@ -8,8 +8,11 @@ machinery that decides whether either of them is actually worth funding.
 
 **51 modules · 14 test suites · ~24k lines of Python · 8 pre-registered hypotheses, 5 graded.**
 
-**All five graded so far returned FAIL.** They are published here in full, with their
-pre-registrations and their verdicts intact. That is the point of the repository.
+**Four of the five graded so far missed their bars.** The fifth, rebalance cadence, also
+prints FAIL, but its criteria were written the wrong way round, so that FAIL confirms its
+hypothesis ([`reports/rebalance_cadence_2026_08_grade.md`](reports/rebalance_cadence_2026_08_grade.md)).
+All five are published here in full, with their pre-registrations and their verdicts
+intact. That is the point of the repository.
 
 > **Research only.** Nothing here places, routes, or previews an order. No broker
 > credentials, no account identifiers, and no personal position data are present in
@@ -31,8 +34,8 @@ This project is built around making that search visible and pricing it:
    amended after you have seen the result.
 3. **Deflate for the number of things you tried.** `n_trials` is recorded in the
    registration and carried into the significance test.
-4. **Publish the failures.** All five graded registrations failed. They are in
-   `reports/*_grade.md`.
+4. **Publish the failures.** Four of the five graded registrations missed their bars. All
+   five verdicts are in `reports/*_grade.md`.
 
 The most useful artifact in here is not a strategy. It is
 [`reports/swing_blend_2026_08_grade.md`](reports/swing_blend_2026_08_grade.md), which
