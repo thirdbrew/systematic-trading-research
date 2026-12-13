@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/thirdbrew/systematic-trading-research/actions/workflows/tests.yml/badge.svg)](https://github.com/thirdbrew/systematic-trading-research/actions/workflows/tests.yml)
 
-A research codebase for a retail-scale systematic portfolio: a 70/30 equity + managed-futures
+A research codebase for a retail-scale systematic portfolio: a 70/30 equity + trend-following
 allocation, a swing-trading sleeve, and, the part that matters most, the statistical
 machinery that decides whether either of them is actually worth funding.
 
@@ -47,7 +47,7 @@ construction choices each move the result by more than the margin.
 
 ## 1 · The 70/30 core allocation
 
-[`monthly_signal.py`](monthly_signal.py): the live allocation rule.
+[`monthly_signal.py`](monthly_signal.py): the allocation rule these studies test. It prints target weights and places no orders.
 
 ```
 70%  EQUITY sleeve   50% RSP (equal-weight S&P 500)
@@ -80,7 +80,7 @@ folds.
 
 That was not a finding. It was a bug in how the problem was posed: raw-return max-Sharpe
 always collapses into the lowest-volatility asset, and a cash proxy has near-zero
-volatility with positive drift. It is worth being explicit about *why* it was caught, 
+volatility with positive drift. It is worth being explicit about *why* it was caught:
 cross-validation printed the same degenerate answer seven times. **A single backtest would
 have printed one seductive Sharpe of 19.8 and nothing to contradict it.**
 
@@ -95,7 +95,7 @@ that never moves is the better estimator, precisely *because* it does not move.
 ## 2 · The swing sleeve
 
 A 16-cell slate of swing families, pullback, breakout, Donchian channel, volatility
-compression, backtested over 2011, 2026 and graded twice.
+compression, backtested over 2011 to 2026 and graded twice.
 
 **Core engine.** [`swing_lib.py`](swing_lib.py) · [`swing_lab.py`](swing_lab.py) ·
 [`swing_blend_lab.py`](swing_blend_lab.py) · [`paper_swing.py`](paper_swing.py)
@@ -110,14 +110,14 @@ thing that fails quietly rather than loudly:
   looks fine and is wrong; `test_swing_lib.py` carries a truncation-invariance canary
   that catches it.
 - **Slot sizing is a share of equity, not of cash.** `cash / max_positions` looks
-  identical to `equity / max_positions` and is wrong, it pays 500/375/281/211 into a
+  identical to `equity / max_positions` and is wrong: it pays 500/375/281/211 into a
   4-slot $2,000 sleeve and strands ~32% in the cash rate forever. It survived a full
   16-cell slate undetected, because a flat price marks cash and stock to the same number.
 
 **Both gradings failed, and the second failure is the more interesting one.**
 
 `swing_slate_2026_08` graded the cells standalone (**FAIL**, 1/3). That criterion was
-structurally blind to a low-beta diversifier, a sleeve can lose on its own and still
+structurally blind to a low-beta diversifier: a sleeve can lose on its own and still
 improve a portfolio it is blended into. So `swing_blend_2026_08` re-graded all sixteen
 cells as 50/50 blends against the benchmark (**FAIL**, 0/3).
 
@@ -180,7 +180,7 @@ Included as a design exercise in fail-closed engineering. `submit_order` raises
 the module at all. Around that core it still implements a kill switch that treats an
 *unreadable* halt file as engaged, snapshot staleness limits, future-clock-skew refusal,
 and a settled-cash model that will not spend unsettled proceeds. `test_placer_lib.py`
-asserts the module performs no environment lookup, "there is no secret to look up."
+asserts the module performs no environment lookup: "there is no secret to look up."
 
 ---
 
@@ -220,5 +220,6 @@ it constructs a synthetic fixture.
 MIT. See [LICENSE](LICENSE). Vendored index-membership data is MIT from
 [fja05680/sp500](https://github.com/fja05680/sp500).
 
-**This is not investment advice.** Every graded strategy in this repository failed its own
-pre-registered bar.
+**This is not investment advice.** Four of the five graded registrations missed their
+bars. The fifth printed FAIL because its criteria were written the wrong way round, which
+confirms its hypothesis.
